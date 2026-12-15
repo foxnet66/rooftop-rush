@@ -1,12 +1,20 @@
 # 城市楼顶跑酷 · Rooftop Rush
 
-在像素城市的楼顶自动向前跑，越过楼缝、钻过低招牌，用滑索、滑轨和蹬墙跑抄近路。游戏集中在约 331 KiB 的单个 HTML 文件里，支持键盘和触屏。
+在像素城市的楼顶自动向前跑，越过楼缝、钻过低招牌，用滑索、滑轨和蹬墙跑抄近路。游戏集中在约 353 KiB 的单个 HTML 文件里，支持键盘和触屏。
+
+**English quick start** — [Download rooftop.html](https://github.com/foxnet66/rooftop-rush/raw/refs/heads/main/rooftop.html) and open it in your browser. If the menu is in Chinese, select **EN** at the top right. Select **Play** to start. Press **Space** to jump, **↓** to slide and **Shift** to dash.
 
 ## 下载与游玩
 
 1. 打开 [rooftop.html](https://github.com/foxnet66/rooftop-rush/blob/main/rooftop.html)，点击 **Download raw file** 下载。
 2. 用 Chrome、Edge 或 Firefox 打开下载的文件。场景、音效和中文字体已内嵌，断网也能玩。
 3. 点击「开始游戏」。第一次玩可以打开「操作指南」，挑一个动作点「练习」。
+
+## 语言切换
+
+首次打开时，游戏会根据浏览器语言选择简体中文或英文。点击首页右上角的 **EN** 或 **中文** 即可切换，也可以暂停后在设置里切换。浏览器会记住你的选择，两种语言共用战绩和回放。
+
+分享网页版链接时，在文件名后加 `?lang=en` 可直接打开英文版，加 `?lang=zh` 可打开中文版。
 
 ## 默认操作
 
