@@ -1,0 +1,169 @@
+{
+  "checks": [
+    "original fixture hash",
+    "legacy v1 read",
+    "legacy v1 playback deterministic",
+    "legacy v1 all ghost entry points",
+    "legacy v2 read",
+    "legacy v2 playback deterministic",
+    "legacy v2 all ghost entry points",
+    "restore theme 0",
+    "restore theme 1",
+    "restore theme 2",
+    "restore theme 3",
+    "restore theme 4",
+    "restore theme 5",
+    "restore theme 6",
+    "restore theme 7",
+    "restore theme 8",
+    "restore theme 9",
+    "restore theme 10",
+    "distinct labels",
+    "390x844 en menu",
+    "390x844 en touch translated to engine actions",
+    "844x390 zh menu",
+    "844x390 zh touch translated to engine actions",
+    "768x1024 zh menu",
+    "768x1024 zh touch translated to engine actions",
+    "1024x768 en menu",
+    "1024x768 en touch translated to engine actions",
+    "music continues while jump muted",
+    "jump schedules audio sources after unmute",
+    "export identical HTML",
+    "export runs offline",
+    "continuous practice >=590 simulated seconds",
+    "bounded active route",
+    "no page errors or external HTTP requests"
+  ],
+  "errors": [],
+  "requests": [],
+  "sha256": "9a1b82eb79100c0f6fd733421081c6907369ad46aa7d52ca3eddd9c053ac3304",
+  "chromium": "141.0.7390.0",
+  "legacy v1 ghost: replay, retry, best, history": [
+    true,
+    true,
+    true,
+    true
+  ],
+  "legacy v2 ghost: replay, retry, best, history": [
+    true,
+    true,
+    true,
+    true
+  ],
+  "themeNames": [
+    "落日港",
+    "霓虹湾",
+    "晴空市",
+    "电幻都市",
+    "风暴金融港",
+    "樱花之丘",
+    "极北雪城",
+    "珊瑚海岸",
+    "旧日重工",
+    "云上之城",
+    "午夜街坊"
+  ],
+  "practice 9000 synthetic callbacks at 15Hz": [
+    {
+      "t": 59.93333333333057,
+      "d": 503.3924465266656,
+      "r": 4,
+      "i": 47,
+      "documents": 1,
+      "nodes": 168,
+      "jsEventListeners": 17,
+      "usedHeap": 2792632
+    },
+    {
+      "t": 119.93333333337485,
+      "d": 1073.0893703703532,
+      "r": 3,
+      "i": 45,
+      "documents": 1,
+      "nodes": 170,
+      "jsEventListeners": 17,
+      "usedHeap": 2999100
+    },
+    {
+      "t": 179.93333333333402,
+      "d": 1636.170370370357,
+      "r": 4,
+      "i": 50,
+      "documents": 1,
+      "nodes": 173,
+      "jsEventListeners": 17,
+      "usedHeap": 2972308
+    },
+    {
+      "t": 239.93333333327945,
+      "d": 2213.04862962967,
+      "r": 3,
+      "i": 39,
+      "documents": 1,
+      "nodes": 173,
+      "jsEventListeners": 17,
+      "usedHeap": 3098148
+    },
+    {
+      "t": 299.9333333332249,
+      "d": 2787.1555555556065,
+      "r": 3,
+      "i": 45,
+      "documents": 1,
+      "nodes": 174,
+      "jsEventListeners": 17,
+      "usedHeap": 3048124
+    },
+    {
+      "t": 359.9333333331703,
+      "d": 3361.1907407407657,
+      "r": 4,
+      "i": 58,
+      "documents": 1,
+      "nodes": 172,
+      "jsEventListeners": 17,
+      "usedHeap": 3119132
+    },
+    {
+      "t": 419.93333333311574,
+      "d": 3928.600000000009,
+      "r": 3,
+      "i": 43,
+      "documents": 1,
+      "nodes": 172,
+      "jsEventListeners": 17,
+      "usedHeap": 3067200
+    },
+    {
+      "t": 479.93333333306117,
+      "d": 4506.511111111164,
+      "r": 4,
+      "i": 62,
+      "documents": 1,
+      "nodes": 172,
+      "jsEventListeners": 17,
+      "usedHeap": 3000668
+    },
+    {
+      "t": 539.9333333330067,
+      "d": 5068.459259259301,
+      "r": 3,
+      "i": 44,
+      "documents": 1,
+      "nodes": 176,
+      "jsEventListeners": 17,
+      "usedHeap": 3003752
+    },
+    {
+      "t": 599.9333333329521,
+      "d": 5645.788888888922,
+      "r": 3,
+      "i": 46,
+      "documents": 1,
+      "nodes": 172,
+      "jsEventListeners": 17,
+      "usedHeap": 2995732
+    }
+  ]
+}

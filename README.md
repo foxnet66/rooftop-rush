@@ -1,47 +1,34 @@
-# 城市楼顶跑酷 · Rooftop Rush
+# Rooftop Rush 2.0 · 城市楼顶跑酷
 
-在像素城市的楼顶自动向前跑，越过楼缝、钻过低招牌，用滑索、滑轨和蹬墙跑抄近路。游戏集中在约 353 KiB 的单个 HTML 文件里，支持键盘和触屏。
+[下载单文件 rooftop.html](https://github.com/foxnet66/rooftop-rush/raw/refs/heads/codex/v2-playable/rooftop.html) 后用浏览器打开。不需要服务器、联网、安装或构建。浏览器如果显示源码，使用 GitHub 文件页右上角的 **Download raw file**。
 
-**English quick start** — [Download rooftop.html](https://github.com/foxnet66/rooftop-rush/raw/refs/heads/main/rooftop.html) and open it in your browser. If the menu is in Chinese, select **EN** at the top right. Select **Play** to start. Press **Space** to jump, **↓** to slide and **Shift** to dash.
+**English quick start** — Download the HTML above. Open the saved file, select **EN** if needed, then **Play**. Tap Space to jump, hold for height, tap again near the apex for a front flip. Press Down to slide or dive, Shift to dash. Use **City league** for events, stages, unlocks, route codes and local ranks. Try `RR3-X-71148` for a high-speed run. Music starts off. Adjust both volumes in Settings. Records are browser-local. Keep the file at the same location.
 
-## 下载与游玩
+## 第一局
 
-1. 打开 [rooftop.html](https://github.com/foxnet66/rooftop-rush/blob/main/rooftop.html)，点击 **Download raw file** 下载。
-2. 用 Chrome、Edge 或 Firefox 打开下载的文件。场景、音效和中文字体已内嵌，断网也能玩。
-3. 点击「开始游戏」。第一次玩可以打开「操作指南」，挑一个动作点「练习」。
+跑者会自己往前跑。第一次玩建议选「自由练习」，失误会自动救回。打开「操作指南 → 特技」可查看 15 种动作的触发条件。主页左右箭头切换场景。「角色装扮」可选城市、围巾和天气，选择「随城市」恢复各地默认气候。
 
-## 语言切换
+| 动作 | 键盘 | 鼠标与触屏 |
+|---|---|---|
+| 跳跃、二段跳 | 空格、W 或 ↑ | 左键、轻点、上划或跳跃键 |
+| 滑铲、空中俯冲 | ↓ 或 S | 右键、下划或滑铲键 |
+| 冲刺 | Shift 或 K | 中键、右划或冲刺键 |
+| 暂停、重开 | Esc / P、R | 暂停按钮与菜单 |
+| 练习回退 | Z | 回退按钮 |
+| 全屏、动作音效 | F、M | 对应图标 |
 
-首次打开时，游戏会根据浏览器语言选择简体中文或英文。点击首页右上角的 **EN** 或 **中文** 即可切换，也可以暂停后在设置里切换。浏览器会记住你的选择，两种语言共用战绩和回放。
+长按跳得更高。贴近屋沿再起跳可助跑远跳。按住跳跃上滑索或钢索，过半程可获得平衡奖励。在墙面前先跳起再按住冲刺，蹬墙途中再次跳跃反弹。冲向通风箱可做金刚跳。
 
-分享网页版链接时，在文件名后加 `?lang=en` 可直接打开英文版，加 `?lang=zh` 可打开中文版。
+## 城市联赛
 
-## 默认操作
+- 每日、每周按设备当地日期更新，周一换周。另有 90 秒千米计时、无伤和极速挑战。
+- 六关距离为 100、225、400、600、800、1000 米。依次通关解锁。正式结算可获得经验，成长页有 8 项技巧徽章和 4 种奖励围巾。
+- 「路线」可输入 1 至 9 位编号或挑战码。RR3 表示物理版本，E / S / X / H / G 分别为无尽、千米、极速、无伤、关卡。挑战码复现规则与种子，成绩和输入不会上传。关卡码允许体验路线，正常解锁需要从闯关页进入。
+- 本地榜保留最近 40 条路线的各前 10 名。结算可下载 1080×1350 PNG。做出动作后可看本局高光，完整个人最佳回放仍在「个人战绩」。
+- 11 套城市各有音乐编排。音乐默认关闭，在「设置 → 音画与辅助」开启。较慢设备可选「流畅」并关闭强特效。
 
-| 按键 | 操作 |
-| --- | --- |
-| 空格 | 起跳，空中再按一次可二段跳 |
-| ↓ | 地面滑铲，空中俯冲 |
-| Shift | 冲刺，可撞碎障碍 |
-| Esc / P | 暂停或继续 |
-| R | 重开当前路线 |
-| Z | 练习中回退约 3 秒 |
-| F / M | 切换全屏 / 音效 |
+## 存档与测试
 
-触屏可以使用屏幕上的跳跃、滑铲和冲刺按钮。键位可以在「设置 → 键位设置」里修改。
+默认跟随浏览器语言，支持 `?lang=en` 与 `?lang=zh`。中英文共用存档。旧版记录可按原物理版本回放和挑战。文件位置、浏览器配置及存储权限可能影响 file:// 存档可见性。升级前保留原文件备份，尽量沿用原文件名和位置。已由新版写入的记录不建议再交给旧程序写入。
 
-## 模式与技巧
-
-- **无尽模式**随距离增加逐步提速，挑战最远纪录。
-- **千米竞速**以跑完 1,000 米的用时排名。可以在模式面板选今日路线、随机路线，或手输路线编号。
-- **自由练习**有自动救援、慢放和回退。正式挑战失误后，可以在结算页重练同一路段。
-- **城市捷径**在缆绳或滑轨前按住跳跃。遇到带箭头的墙面时，先跳起，再按住冲刺。
-- **个人战绩**可查看 20 项成就和最佳成绩回放。开启影子后，可以和同路线的最佳成绩比跑。
-
-三套城市景观、四种天气和围巾颜色可在「角色装扮」中切换。
-
-## 性能与存档
-
-画质默认自动调节。遇到卡顿，可以在「设置 → 音画与辅助」选择「流畅」，也可开启「显示帧率」。已在云端 Chromium 和 Firefox 中做过离线测试，2016 年实体笔记本的帧率仍待实机验证。
-
-设置、成绩和回放保存在打开游戏的浏览器中。换浏览器、移动 HTML 文件或清理浏览器数据可能影响原存档的读取。
+[开发与测试记录](DEVELOPMENT.md) · [协作规则](AGENTS.md) · [自动化测试](tests/)

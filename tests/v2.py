@@ -185,7 +185,7 @@ def soak():
     window.advance=n=>{while(n--){now+=1000/15;const list=queue;queue=[];
       for(const f of list)f(now)}}""")
     p.goto(game.as_uri())
-    p.evaluate("""()=>{Records.set({theme:2,quality:'low',weather:2,sound:false})}""")
+    p.evaluate("""()=>{Records.set({theme:4,climate:false,quality:'low',weather:2,sound:false})}""")
     p.reload()
     p.evaluate("""()=>{
       const step=RunEngine.prototype.step;

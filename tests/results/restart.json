@@ -1,0 +1,66 @@
+{
+  "chromium": "141.0.7390.0",
+  "samples": [
+    {
+      "restarts": 10,
+      "documents": 1,
+      "nodes": 145,
+      "jsEventListeners": 43,
+      "usedSize": 3548956,
+      "totalSize": 4046848,
+      "embedderHeapUsedSize": 1115624,
+      "backingStorageSize": 2557038
+    },
+    {
+      "restarts": 20,
+      "documents": 1,
+      "nodes": 145,
+      "jsEventListeners": 43,
+      "usedSize": 3479468,
+      "totalSize": 4308992,
+      "embedderHeapUsedSize": 1157872,
+      "backingStorageSize": 2557038
+    },
+    {
+      "restarts": 30,
+      "documents": 1,
+      "nodes": 145,
+      "jsEventListeners": 43,
+      "usedSize": 3496720,
+      "totalSize": 4308992,
+      "embedderHeapUsedSize": 1218872,
+      "backingStorageSize": 2557038
+    },
+    {
+      "restarts": 40,
+      "documents": 1,
+      "nodes": 145,
+      "jsEventListeners": 43,
+      "usedSize": 3485672,
+      "totalSize": 4308992,
+      "embedderHeapUsedSize": 1138480,
+      "backingStorageSize": 2557038
+    },
+    {
+      "restarts": 50,
+      "documents": 1,
+      "nodes": 145,
+      "jsEventListeners": 43,
+      "usedSize": 3542004,
+      "totalSize": 4046848,
+      "embedderHeapUsedSize": 878616,
+      "backingStorageSize": 2557038
+    },
+    {
+      "restarts": 60,
+      "documents": 1,
+      "nodes": 145,
+      "jsEventListeners": 43,
+      "usedSize": 3553316,
+      "totalSize": 4308992,
+      "embedderHeapUsedSize": 1186616,
+      "backingStorageSize": 2557038
+    }
+  ],
+  "errors": []
+}

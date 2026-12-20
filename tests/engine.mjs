@@ -46,8 +46,8 @@ function course(seed, version) {
 }
 
 // White-box policy using geometry, never teleports, alters physics or grants lives.
-function race(seed) {
-  const e = new RunEngine({mode:'sprint', version:2, seed});
+function race(seed, version, extreme=false) {
+  const e = new RunEngine({mode:'sprint', version, extreme, seed});
   let second = -1;
   const acted = new Set();
   for (let frame=0; frame<120*150 && e.status==='playing'; frame++) {
@@ -79,7 +79,16 @@ function race(seed) {
 const seeds = [...Array(98).keys(), 71148, 20261220, 999999999];
 for (const seed of seeds) {
   assert(course(seed, 1) === course(seed, 2), 'course mismatch: ' + seed);
-  race(seed);
+  race(seed,2);
+  race(seed,3);
+  race(seed,3,true);
 }
-console.log(JSON.stringify({node:process.version, actions:['jump','flip','slide','dash'],
-  matchingBaseCourses:seeds.length, sprintV2Wins:seeds.length, shieldRescues:0}));
+// Sample high route numbers reproducibly, separately from the original 101.
+let rnd=20261220;
+const shuffled=Array.from({length:64},()=>{
+  rnd=(Math.imul(1664525,rnd)+1013904223)>>>0;
+  return rnd%1000000000;
+});
+for(const seed of shuffled){race(seed,3);race(seed,3,true);}
+console.log(JSON.stringify({randomSeed:20261220,randomNormalAndExtreme:shuffled.length,node:process.version, actions:['jump','flip','slide','dash'],
+  matchingBaseCourses:seeds.length, sprintV2Wins:seeds.length, sprintV3Wins:seeds.length, extremeV3Wins:seeds.length, shieldRescues:0}));

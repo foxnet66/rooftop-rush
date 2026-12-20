@@ -127,14 +127,17 @@ def issues():
     p.wait_for_selector('#retry', timeout=15000)
     state = "[Records.persistent, !!Records.best('endless'), !!Records.replay('endless')]"
     probes['quotaBeforeReload'] = p.evaluate(state)
+    check('quota warning',p.evaluate("Records.traceError && document.querySelector('#notice').textContent.includes('空间不足')"))
+    check('multi-source slide',probes['slideHeldAfterAliasRelease'])
+    check('rewind cancels pending end',int(before)>int(after) and not probes['drillRewind']['ended'])
     p.reload()
     probes['quotaAfterReload'] = p.evaluate(state)
     p.close()
 
 
-def measure(quality, weather):
+def measure(quality, weather, theme=0):
     p = page()
-    p.evaluate('s=>{Records.set(s)}', dict(quality=quality, weather=weather))
+    p.evaluate('s=>{Records.set(s)}', dict(quality=quality, weather=weather, climate=False, theme=theme))
     p.reload()
     p.click('#prevMode')
     p.click('#start')
@@ -149,9 +152,9 @@ def measure(quality, weather):
       }
       requestAnimationFrame(frame)
     })""")
-    check(f'practice advancing {quality}/{weather}', int(p.inner_text('#distance')) > 20)
+    check(f'practice advancing {quality}/{weather}/{theme}', int(p.inner_text('#distance')) > 20)
     ordered = sorted(intervals)
-    samples.append(dict(quality=quality, weather=weather, n=len(intervals),
+    samples.append(dict(theme=theme, quality=quality, weather=weather, n=len(intervals),
                         rafHz=round(1000*len(intervals)/sum(intervals),2),
                         ms=[round(ordered[math.ceil(q*len(intervals))-1],2) for q in (.5,.95,.99,1)],
                         over25=sum(i>25 for i in intervals), over50=sum(i>50 for i in intervals)))
@@ -165,7 +168,7 @@ with sync_playwright() as pw:
     try:
         functional()
         issues()
-        for config in [('auto',0), ('high',2), ('low',2)]:
+        for config in [('auto',0), ('high',2), ('low',2), ('auto',2,4), ('auto',0,3)]:
             measure(*config)
         check('no uncaught errors or HTTP requests', not errors and not network)
     finally:

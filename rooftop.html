@@ -545,6 +545,20 @@ html:lang(en) .option span{min-width:0;white-space:normal}
  .touch .themePicker .arrow{padding:0;min-width:26px}
  .touch .customPanel .skyOptions{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
 }
+.league{height:25rem;gap:6rem;color:#a6fff3;--face:linear-gradient(#254a62,#1c344d);--shine:#4b8f98;font-size:10rem}
+.league b{color:#ffdc64;letter-spacing:.03em;font-size:7rem;padding:1rem 3rem;background:#152339}
+.careerResult{font-size:8.5rem;color:#8df6df}
+.shareRow .btn{color:#9ff6e2}
+.card.resultBox{width:250rem;gap:5rem}
+@media(max-aspect-ratio:1/1){
+ .launch{gap:3rem;top:62%}.league{height:24rem}
+ .touch .league{min-height:30px}
+}
+@media(min-aspect-ratio:2/3) and (max-aspect-ratio:1/1){
+ .launch{top:60%;gap:2rem}.launch #start{height:27rem}.launch .cycle,.league{height:21rem}
+ .touch .launch .league,.touch .launch .cycle{min-height:27px}
+ .menuBase{bottom:1.7%}
+}
 
 </style>
 </head>
@@ -1799,10 +1813,38 @@ window.District=(()=>{
  function build(t){
    P=colors[t-3];state=t*8191;
    const far=tile(),glints=[];
+   if(t===3){
+     for(let a=457;a<W;a+=536){
+       for(let i=0;i<46;i++){
+         let r=round(sqrt(46*46-(i*2-45)**2));
+         b(a-r,52+i*2,r*2,1,i<21?4:5)
+       }
+       arch(a,97,53,53,4);arch(a,97,55,55,3);
+       arch(a,97,61,61,'#fc54cd66')
+     }
+   }
+   if(t===8){
+     for(let a=457;a<W;a+=536){
+       for(let j=0;j<3;j++)for(let i=0;i<38;i++){
+         const x=a+50+j*16-i*4+rng(4),y=84+j*27-round(sqrt(i)*9)+rng(5);
+         disc(x,y,5+i/2,'#50274726',3+(i>>2))
+       }
+     }
+   }
+   if(t===10){
+     for(let a=80;a<W;a+=216){
+       cable(a-108,125,216,28,0);
+       for(let i=-93;i<108;i+=21){
+         let y=125+round(28*(1-i*i/(108*108)));
+         b(a+i,y,1,7,0);disc(a+i,y+8,4,'#ffa64333');disc(a+i,y+8,2,4);b(a+i,y+7,1,2,5)
+       }
+     }
+   }
    if(t===6){
      for(let i=0;i<W;i++){
        let u=round(115+23*sin(i*.032)+18*cos(i*.04)+rng(5));
-       b(i,u,1,123,3);b(i,u,1,11+rng(9),5)
+       b(i,u,1,123,3);b(i,u,1,9+rng(9)+round(3*sin(i*.4)),5);
+       for(let j=0;j<12;j++)b(i,u+28+rng(42),1,1,'#85b2d099')
      }
    }
    if(t===9){
@@ -1813,8 +1855,10 @@ window.District=(()=>{
    }
    if(t===7){
      b(0,180,W,H-180,2);
+     b(0,185,W,6,0);b(0,185,W,1,4);
+     for(let i=0;i<W;i+=41)b(i,190,4,11,1);
      for(let j=0;j<2200;j++){
-       let a=rng(W),y=180+rng(132);b(a,y,3+rng(28),1,abs(a-452)<rng(105)?4+rng(2):1+rng(3))
+       let a=rng(W),y=191+rng(132);b(a,y,3+rng(28),1,abs(a-452)<rng(105)?4+rng(2):1+rng(3))
      }
    }
    if(t!==7)for(let i=0;i<12;i++){
@@ -1823,7 +1867,7 @@ window.District=(()=>{
      for(let j=0;j<5;j++)glints.push([x+3+5*rng(17),y+5+6*rng(8)])
    }
    main(t,457);main(t,993);
-   const front=tile(W,150);
+   const front=tile(W,205);
    for(let i=0;i<16;i++){
      const x=i*72,y=69+rng(70);
      if(i%4===1||i%7===5)continue;
@@ -1833,7 +1877,12 @@ window.District=(()=>{
      props(x,y,i%6,t);
      if(t===6)b(x-1,y-2,70,4,5)
    }
-   return {far,front,t,glints}
+   const rise=tile(2,225),day=base[t]===1;
+   for(let i=0;i<225;i++){
+     C.globalAlpha=1-i/255;b(0,i,2,1,day?(i<60?'#5a6db4':i<116?'#dc7194':'#ffb560'):(i<52?'#0a103b':i<94?'#243976':'#75487c'))
+   }
+   C.globalAlpha=1;
+   return {far,front,t,glints,rise}
  }
  function wrap(x){return (x%W+W)%W}
  function traffic(w,time,s,t,low){
@@ -1887,10 +1936,34 @@ window.District=(()=>{
    const portrait=h>=w,dy=portrait?round(h*.577)-263:h===320?-18:0;
    b(0,0,w,h,6);
    C.translate(0,dy);
+   // Sky changes occur behind the skyline, without recolouring HUD or playable roofs.
+   const phase=(1-cos(time*.045))*.5,day=base[t]===1;
+   if(phase>.02){
+     C.globalAlpha=phase*.78;
+     if(dy>0)b(0,-dy,w,dy,day?'#5a6db4':'#0a103b');
+     C.drawImage(cache.rise,0,0,w,225);
+     if(!low){
+       const a=w*(.63+.17*sin(time*.045)),y=67+round(36*(1-phase));
+       disc(a,y,12,day?'#ffe3a3':'#e7eaff');
+       if(!day){
+         disc(a+4,y-3,10,'#243976');
+         for(let i=0;i<33;i++)b(wrap(i*157-s*.015),10+(i*63)%78,1,1,5)
+       }
+     }
+     C.globalAlpha=1
+   }
    const off=round(w*.716-457),x=wrap(off-s*.172)-W,u=wrap(-s*.31)-W;
    C.globalAlpha=t===7?.93:.84;
    C.drawImage(cache.far,x,0);C.drawImage(cache.far,x+W,0);C.globalAlpha=1;
    if(!low){
+     if(t===7){
+       for(let i=0;i<3;i++){
+         let x=wrap(i*359+181-time*4-s*.19),y=216+(i%3)*9;
+         if(x>w+14)continue;
+         b(x-10,y,21,2,0);b(x-7,y+2,15,1,1);b(x,y-17,1,18,1);
+         for(let j=0;j<12;j++)b(x-j*.65,y+j-14,1+floor(j*.65),1,5);
+       }
+     }
      const l=cache.glints;
      for(let i=0;i<l.length;i++){
        const a=wrap(x+l[i][0]);
@@ -1899,10 +1972,19 @@ window.District=(()=>{
      aircraft(w,time,s);
      for(let j=0;j<2;j++){
        const a=wrap(x+(j===0?457:993));
-       if(a<0||a>w+110)continue;
+       if(a>w+110)continue;
        if(t===3){
          b(a-32,101+floor(time*3%3)*14,66,2,5);
-         b(a-22,149+(time*16%30),48,1,'#eeecff88')
+         b(a-22,149+(time*16%30),48,1,'#eeecff88');
+         if(time%6>3){
+           b(a-22,149,48,31,1);
+           let r=round(7+sin(time*6)*2);
+           for(let m=0;m<4;m++){
+             let u=a-14+10*m;
+             b(u,164-r,6,2,4);b(u,164+r,6,2,5);
+             b(u-1,164-r+2,2,r*2-2,3);b(u+5,164-r+2,2,r*2-2,3)
+           }
+         }
        }else if(t===8){
          for(let k=0;k<8;k++){
            const angle=time*.35+k*Math.PI*.25;b(a+37*cos(angle)-1,149+37*sin(angle),3,2,4)
@@ -1918,19 +2000,15 @@ window.District=(()=>{
    }
    traffic(w,time,s,t,low);
    C.drawImage(cache.front,u,178);C.drawImage(cache.front,u+W,178);
+   if(h-dy>330){
+     C.globalAlpha=.45;b(0,330,w,h-dy-330,0);
+     C.globalAlpha=1
+   }
    C.restore();
-   if(!reduced){
-     const phase=(1-cos(time*.045))*.5;
-     const day=base[t]===1;
-     if(phase>.01){
-       C.globalAlpha=phase*(day?.38:.55);
-       b(0,0,w,h,day?'#ec977a':'#0b1045');
-       C.globalAlpha=phase*.8;
-       const a=w*(.63+.17*sin(time*.045)),y=dy+65+round(36*(1-phase));
-       disc(a,y,12,day?'#ffe3a3':'#e7eaff');
-       if(!day)disc(a+4,y-3,10,'#484582');
-       C.globalAlpha=1
-     }
+   if(phase>.02){
+     C.globalAlpha=phase*(day?.24:.42);
+     b(0,0,w,h,day?'#f89f77':'#0b1045');
+     C.globalAlpha=1
    }
    C=null
  }
@@ -3144,12 +3222,17 @@ function newLink(s){
      b(L-5,D+31,11,5,1);
      line(L+1,D+6,L+14,D+34,2,2);
      wire(1,5,L-2,D+6,6,1);
-   }else{
+   }else if(!s.wire){
      for(i=0;i<L-6;i+=6)line(i,round(D*i/L)+7,i+6,round(D*(i+6)/L)+7,2,1);
      for(i=4;i<L-15;i+=17)b(i,round(D*i/L),2,7,2);
    }
    for(i=0;i<=L;i++){
-     j=round(D*i/L);
+     j=round(D*i/L+(s.wire?24*i*(L-i)/(L*L):0));
+     if(s.wire){
+       b(i,j-1,1,3,0);b(i,j,1,1,(i%5===0)?lit:cyan);
+       if(i%24===12){b(i,j+2,1,3,1);b(i-1,j+4,3,2,orange);}
+       continue;
+     }
      b(i,j-1,1,zip?3:5,0);
      b(i,j,1,zip?1:2,zip?8:cyan);
    }
@@ -3161,7 +3244,7 @@ function newLink(s){
 }
 function linkArt(s,X,Y,p,t) {
  var x=s.x1-X,y=s.y1-Y,L=s.x2-s.x1,D=s.y2-s.y1;
- var key=[s.type,L,D,s.wallY-s.y1,theme].join('/');
+ var key=[s.wire?'wire':s.type,L,D,s.wallY-s.y1,theme].join('/');
  var found;
  for(var i=0;i<routeBanks.length;i++)if(routeBanks[i].key===key){found=routeBanks[i].el;break;}
  if(!found){
@@ -3182,7 +3265,7 @@ function linkArt(s,X,Y,p,t) {
    }
  }else if(!low){
    var k=round((t*1.35%1)*(L-1));
-   star(x+k,y+round(D*k/L),'#fffde1',2);
+   star(x+k,y+round(D*k/L+(s.wire?24*k*(L-k)/(L*L):0)),'#fffde1',2);
  }
 }
 
@@ -3271,16 +3354,16 @@ window.weatherFX=(function(){
         }
       }
     }
-    const count=(storm?156:a===3?104:58)>>(sc.low?1:0);
+    const count=(storm?(sc.theme===4?190:156):a===3?104:58)>>(sc.low?1:0);
     for(let i=0;i<count;i++){
       const d=dots[i],v=d[2],k=d[4],f=sin(t*1.6+k),z=d[3];
       let x=round(mod(d[0]*w-whirl(a,v,t,k)-wind*(.19+.65*z),w+14))-6;
-      let y=round(mod(d[1]*h+t*(storm?198+v*139:13+v*19)+f*(storm?0:4),h+20))-10;
+      let y=round(mod(d[1]*h+t*(storm?(sc.theme===4?314:198)+v*139:13+v*19)+f*(storm?0:4),h+20))-10;
       if(e&&Math.abs(e.player.x-X-x)<24&&Math.abs(e.player.y-Y-y-16)<24)continue;
       if(storm){
         c.globalAlpha=.19+v*.29;
         c.fillStyle=z<.75?rainColors[District.base[sc.theme]]:lightRain[District.base[sc.theme]];
-        const m=2+floor(2*v);c.fillRect(x,y,1,m);c.fillRect(x-1,y+m,1,m);
+        const m=(sc.theme===4?4:2)+floor(2*v);c.fillRect(x,y,1,m);c.fillRect(x-1,y+m,1,m);
         if(z>.48)c.fillRect(x-2,y+m*2,1,m);
       }else if(a===3){
         const size=z>.84?2:1;c.fillStyle='#f6fdff';c.globalAlpha=.55+z*.44;
@@ -3802,7 +3885,7 @@ window.weatherFX=(function(){
   const HZ = 60, LIMIT = 1800, EPS = 1e-7;
   const ALPHABET = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-_';
   const settings = {
-    musicVolume:.65,sfxVolume:.8,climate:true,sound:true, music:false, quality:'auto', reducedMotion:false, theme:0, style:0, ghost:true, hints:true, weather:0, fps:false,
+    musicVolume:.65,sfxVolume:.8,climate:true,sound:true, music:false, quality:'auto', reducedMotion:false, theme:3, style:0, ghost:true, hints:true, weather:0, fps:false,
     bindings:{jump:'Space', slide:'ArrowDown', dash:'ShiftLeft'}
   };
   const totals = {runs:0, distance:0, score:0, coins:0, time:0, maxCombo:0, sprints:0,
@@ -3873,6 +3956,7 @@ window.weatherFX=(function(){
     } catch (_) { storage = null; return; }
     const data = read(META);
     if (isObject(data)) {
+      if(isObject(data.settings)&&!('climate' in data.settings))settings.climate=false;
       configure(data.settings);
       if (isObject(data.totals)) Object.keys(totals).forEach(k => { totals[k] = count(data.totals[k]); });
       if (isObject(data.best)) Object.keys(podium).forEach(mode => {
@@ -3914,25 +3998,16 @@ window.weatherFX=(function(){
       storage.setItem(META, meta);
       persistent = true;
     } catch (_) {
-      // Prefer saving records to keeping earlier replays when storage fills up.
-      let prior;
-      try {
-        prior = storage.getItem(TAPES);
-        if (!prior) { persistent = false; return; }
-        storage.setItem(TAPES, '[]');
-        storage.setItem(META, meta);
-        persistent = saveTraces = true;
-      } catch (_) {
-        if (prior) try { storage.setItem(TAPES, prior); } catch (_) {}
-        persistent = false;
-        return;
-      }
+      // Never erase existing ghosts to make room for a larger metadata record.
+      persistent=false;
+      if(saveTraces)traceError=true;
+      return;
     }
     if (!saveTraces) return;
     traceError=false;
     try { storage.setItem(TAPES, JSON.stringify(tapes)); }
     catch (_) {
-      try { storage.setItem(TAPES, JSON.stringify(tapes.filter(isChampion))); }
+      try { const kept=tapes.filter(isChampion);storage.setItem(TAPES,JSON.stringify(kept));traceError=kept.length!==tapes.length; }
       catch (_) { traceError=true; }
     }
   }
@@ -4332,6 +4407,7 @@ window.weatherFX=(function(){
   // This keeps reaction windows consistent as speed rises.
   E._item = function(r,kind,cx,bottom) {
     var dim=sizes[kind];
+    if(this.noDamage&&kind==='shield')return;
     this.items.push({id:this._itemID++, type:kind, x:Math.round(cx-dim[0]/2),
       y:Math.round(bottom), w:dim[0], h:dim[1], roof:r.id, taken:false, passed:false});
   };
@@ -4387,6 +4463,8 @@ window.weatherFX=(function(){
       x1:end-Math.round(speed*(wall ? .11 : .22)), y1:r.y-offset-(wall?54:63),
       x2:end+r.gap+Math.round(speed*.24), y2:next-offset,
       wallY:Math.min(r.y,next)-104, wallBottom:Math.max(r.y,next)+18};
+    // Alternate a tensioned steel line with rigid rails. No new RNG calls.
+    if(this.version===3&&type==='grind'&&this._lines%4===2)s.wire=true;
     this.shortcuts.push(s);
     r.shortcut=s;
   };
@@ -4759,7 +4837,7 @@ window.weatherFX=(function(){
   function lineY(s,t) {
     // The athlete's feet are 40 px below the trolley. The wall path curves
     // above the straight chord for a short run across the facade.
-    return s.y1+(s.y2-s.y1)*t+(s.type==='zip'?40:s.type==='wallrun'?-96*t*(1-t):0);
+    return s.y1+(s.y2-s.y1)*t+(s.type==='zip'?40:s.type==='wallrun'?-96*t*(1-t):s.wire?24*t*(1-t):0);
   }
   E._grab = function(s) {
     var p=this.player, r=p._last, wall=s.type==='wallrun';
@@ -4804,6 +4882,7 @@ window.weatherFX=(function(){
     p.rideT=(p.x-s.x1)/(s.x2-s.x1);
     // Blend the small hand/foot offset continuously into the exact track.
     var a=Math.min(1,p.stateTime/p._joinTime);
+    if(s.wire)p.rideSlope=(s.y2-s.y1+24*(1-2*p.rideT))/(s.x2-s.x1);
     p.y=lineY(s,p.rideT)+p._joinY*(1-a)*(1-a)*(1+2*a);
     if (this.version===3 && p._rideBoost && s.type==='wallrun') {
       var u=2*p.rideT-1;
@@ -4972,6 +5051,260 @@ window.weatherFX=(function(){
   root.RunEngine=RunEngine;
 })(typeof window==='object'?window:globalThis);
 
+;;
+/* Career data is independent of the legacy records and tapes. */
+window.Career=(function(){
+ const L=(zh,en)=>locale==='en'?en:zh;
+ const key='rooftop.career.v2',ico=window.ico;
+ const colors=[null,'#94f63b','#779dff','#ef60ff','#fff6d6'];
+ const limits=[1,2,4,7,11];
+ const integer=n=>Number.isSafeInteger(n)&&n>=0?n:0;
+ const skills=['wallKick','longJump','precision','catHang','oneHand','kong','frontFlip','backFlip','lowPass','balance','wallChain','springBoost','edgeSave','fastDrop','flow'];
+ const stages=[100,225,400,600,800,1000];
+ const card={xp:0,cleared:0,wear:0,counts:{},done:[],boards:{}};
+ const level=()=>1+Math.floor(Math.sqrt(card.xp/60));
+ const nextXP=()=>60*level()**2;
+ const validCode=/^RR3-[SEXHG]-\d{1,9}$/;
+ let saved=true;
+ try{
+   const o=JSON.parse(localStorage.getItem(key)||'{}')||{};
+   card.xp=Math.min(1e9,integer(o.xp));
+   card.cleared=Math.min(stages.length,integer(o.cleared));
+   if(limits[integer(o.wear)]<=level())card.wear=integer(o.wear);
+   for(const k of skills)card.counts[k]=integer((o.counts||{})[k]);
+   if(Array.isArray(o.done))card.done=o.done.filter(v=>typeof v==='string'&&/^[a-z]+\d{1,9}$/.test(v)).slice(-64);
+   for(const [k,rows] of Object.entries(o.boards||{}).slice(-40)){
+     if(!validCode.test(k)||k[4]==='G'&&!fromCode(k)||!Array.isArray(rows))continue;
+     card.boards[k]=rows.filter(r=>Array.isArray(r)&&r.length===3&&r.every(n=>integer(n)===n)).slice(0,10);
+   }
+ }catch(_){saved=false}
+ function save(){
+   try{localStorage.setItem(key,JSON.stringify(card));saved=true}catch(_){saved=false}
+ }
+ const color=()=>colors[card.wear];
+ const warning=()=>L('本次进度未保存','Progress not saved');
+ const code=(e,c)=>'RR'+(e.version||3)+'-'+(c?.stage?'G':c?.extreme||e.extreme?'X':c?.noDamage||e.noDamage?'H':e.mode==='sprint'?'S':'E')+'-'+e.seed;
+ function fromCode(str){
+   const v=str.toUpperCase().trim();
+   if(!validCode.test(v))return null;
+   const f=v[4],seed=Number(v.slice(6)),extreme=f==='X',noDamage=f==='H',mode=f==='E'?'endless':'sprint';
+   if(f==='G'){
+     const stage=courses(seed).find(r=>r.stage&&r.seed===seed);
+     return stage?{...stage,id:'custom'+seed}:null;
+   }
+   const label=extreme?L('极速','Extreme'):noDamage?L('无伤','Flawless'):mode==='sprint'?L('千米','Sprint'):L('无尽','Endless');
+   return {id:'custom'+seed,seed,mode,extreme,noDamage,label};
+ }
+ function dayKey(weekly){
+   const d=new Date();
+   if(weekly)d.setDate(d.getDate()-(d.getDay()+6)%7);
+   return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate();
+ }
+ function courses(seed){
+   const day=dayKey(false),week=dayKey(true);
+   function make(id,s,label,goal,icon,extra){
+     return Object.assign({id,seed:s,label,goal,icon,mode:'sprint',extreme:false,noDamage:false},extra)
+   }
+   return [
+    make('day'+day,day,L('每日挑战','Daily run'),L('收集 25 枚金币','Collect 25 coins'),'dusk',{coins:25}),
+    make('week'+week,week+10000000,L('每周挑战','Weekly run'),L('千米完赛并做出 4 种动作','Finish 1K with 4 trick types'),'star',{variety:4}),
+    make('time'+seed,seed,L('计时赛','Time trial'),L('90 秒内跑完千米','Finish 1K in 90 seconds'),'watch',{limit:90}),
+    make('clean'+seed,seed,L('无伤挑战','Flawless'),L('无护盾完成千米','Run 1K without shields'),'shield',{noDamage:true}),
+    make('speed'+seed,seed,L('极限速度','Overdrive'),L('高速跑完千米','Finish a high-speed 1K'),'bolt',{extreme:true}),
+    ...stages.map((m,i)=>make('stage'+(i+1),71148+i*173,L('第 '+(i+1)+' 关','Stage '+(i+1)),L('跑到 ','Reach ')+m+' m','flag',{target:m,stage:i+1}))
+   ];
+ }
+ const tasks=()=>[
+  ['longJump',5,L('助跑远跳','Running leap')],['lowPass',8,L('低姿穿越','Low pass')],
+  ['precision',3,L('精准落地','Precision')],['frontFlip',8,L('高空前空翻','Front flip')],
+  ['balance',3,L('钢索平衡','Wire balance')],['kong',5,L('金刚跳','Kong vault')],
+  ['wallKick',3,L('反墙跳','Wall kick')],['flow',5,L('连贯过障','Flow')]
+ ];
+ function finish(e,c,stats){
+   if(e.mode==='practice'||e.version!==3||e.status==='playing')return '';
+   const oldLevel=level(),counts=stats?.counts||{},routes=code(e,c);
+   let xp=Math.floor(e.distance/10)+Math.floor(e.coins/3)+Math.floor((stats?.points||0)/100);
+   const medals=tasks().filter(([k,n])=>(card.counts[k]||0)<n&&((card.counts[k]||0)+integer(counts[k]))>=n);
+   for(const k of skills)card.counts[k]=(card.counts[k]||0)+integer(counts[k]);
+   xp+=medals.length*40;
+   const win=e.status==='won';
+   if(win)xp+=50;
+   const ok=c&&(c.target?e.distance>=c.target:c.coins?e.coins>=c.coins:win&&(!c.limit||e.time<=c.limit)&&
+    (!c.variety||skills.filter(k=>counts[k]>0).length>=c.variety)&&(!c.noDamage||!e.revives));
+   const challenge=c&&!c.id.startsWith('custom');
+   if(challenge&&ok&&!card.done.includes(c.id)){
+     if(!c.stage||c.stage>card.cleared)xp+=80;
+     card.done.push(c.id);card.done=card.done.slice(-64);
+     if(c.stage===card.cleared+1)card.cleared++;
+   }
+   card.xp=Math.min(1e9,card.xp+integer(xp));
+   if(validCode.test(routes)&&e.distance>=1){
+     const top=card.boards[routes]||[];
+     top.push([Math.floor(e.distance),Math.round(e.time*1000),Math.floor(e.score)]);
+     top.sort((a,b)=>b[0]-a[0]||(e.mode==='sprint'&&a[0]===1000?a[1]-b[1]:0)||b[2]-a[2]);
+     delete card.boards[routes];card.boards[routes]=top.slice(0,10);
+     if(Object.keys(card.boards).length>40)delete card.boards[Object.keys(card.boards)[0]];
+   }
+   save();
+   if(!saved)return warning();
+   return [challenge?(ok?L('达成','Cleared'):L('未达成','Missed')):'',medals.length?L('新徽章','New badge'):'',
+     '+'+xp+' XP',level()>oldLevel?'LV '+level():''].filter(Boolean).join(' · ');
+ }
+ function open(start,seed){
+   if(document.getElementById('careerHub'))return;
+   seed=integer(seed)<=999999999?integer(seed):71148;
+   const root=document.createElement('div'),game=document.getElementById('game'),back=document.activeElement;
+   root.id='careerHub';root.className='veil';root.style.zIndex=12;
+   const routes=courses(seed),tabs=[L('挑战','Events'),L('闯关','Stages'),L('成长','Skills'),L('路线','Codes'),L('本地榜','Ranks')];
+   let tab=0,rank=0,route='S';
+   root.innerHTML='<style>'+
+   '#careerHub .card{font-size:max(12px,9rem);width:min(318rem,600px);gap:6rem}#careerHub .tab{padding:0;min-height:34px;font-size:clamp(11px,8.5rem,18px)}'+
+   '#careerHub .panelBody{display:block;min-height:0}#careerHub button{touch-action:manipulation}'+
+   '#careerHub .option{min-height:max(36rem,48px);margin-top:3rem;padding:5rem 7rem}#careerHub .option small{font-size:clamp(11px,7rem,16px)}'+
+   '#careerHub .crRow{font-size:max(12px,9rem);display:flex;align-items:center;justify-content:space-between;gap:4rem;padding:5rem 1rem;border-bottom:1px solid #67648c70}'+
+   '#careerHub .crRow span{color:var(--mint)}#careerHub .crRow b{color:var(--gold)}#careerHub .crRow button{min-height:32px}'+
+   '#careerHub .crEv{flex:1;text-align:left}#careerHub .crTick{color:var(--mint);font-size:.84em}'+
+   '#careerHub input{height:max(36px,24rem);font-size:clamp(15px,10rem,22px)}#careerHub .tag{min-height:32px}'+
+   '#careerHub .btn{width:100%;margin-top:7rem;min-height:38px}#careerHub .crHint{margin:5rem 0;color:#c6c5da;font-size:max(12px,8rem);line-height:1.5}'+
+   '@media(max-width:480px){#careerHub .card{padding:10px 12px 14px}#careerHub .tab{letter-spacing:0}#careerHub h2{font-size:18px}}'+
+   '</style><section class="card" role="dialog" aria-modal="true" aria-labelledby="crTitle"><header><h2 id="crTitle">'+ico('trophy')+L('城市联赛','City league')+
+   '</h2><span style="color:var(--mint)">LV '+level()+'</span><button class="square" data-cr="close" aria-label="'+L('关闭','Close')+'">'+ico('close')+'</button></header>'+
+   '<div class="tabstrip">'+tabs.map((s,i)=>'<button class="tab" data-cr="tab'+i+'">'+s+'</button>').join('')+'</div><div class="panelBody"></div></section>';
+   const $=s=>root.querySelector(s),body=$('.panelBody');
+   function close(){
+     document.removeEventListener('keydown',keyDown,true);root.remove();back?.focus();
+   }
+   function keyDown(ev){
+     ev.stopPropagation();
+     if(ev.code==='Escape'){ev.preventDefault();close()}
+     else if(ev.code==='Enter'&&ev.target.tagName==='INPUT'){ev.preventDefault();$('[data-cr="run"]').click()}
+     else if(ev.code==='Tab'){
+       const all=root.querySelectorAll('button:not([disabled]),input');
+       if(ev.shiftKey&&document.activeElement===all[0]){ev.preventDefault();all[all.length-1].focus()}
+       else if(!ev.shiftKey&&document.activeElement===all[all.length-1]){ev.preventDefault();all[0].focus()}
+     }
+   }
+   const hint=s=>'<div class="crHint">'+s+'</div>';
+   const row=s=>'<div class="crRow">'+s+'</div>';
+   const tag=(id,s,on)=>'<button data-cr="'+id+'" class="tag'+(on?' marked':'')+'">'+s+'</button>';
+   function render(){
+     root.querySelectorAll('.tab').forEach((a,i)=>{a.classList.toggle('active',i===tab);a.setAttribute('aria-pressed',i===tab)});
+     let content=saved?'':hint(warning());
+     if(tab<=1){
+       routes.forEach((r,i)=>{
+         if(!!r.stage!==(tab===1))return;
+         const locked=r.stage>card.cleared+1,done=r.stage?r.stage<=card.cleared:card.done.includes(r.id);
+         content+='<button class="option'+(r.stage===card.cleared+1?' selected':'')+'" data-cr="play'+i+'" '+(locked?'disabled':'')+'>'+ico(r.icon)+
+          '<span class="crEv"><b>'+r.label+'</b><small>'+r.goal+'</small></span>'+(done?'<span class="crTick">'+ico('check')+'</span>':locked?'':ico('right'))+'</button>';
+       });
+       content+=hint(tab?L('结算时解锁下一关。','Finish a run to unlock the next stage.'):L('首次达成 +80 XP · 按本地日期更新','First clear +80 XP · Local date'));
+     }else if(tab===2){
+       const titles=[L('默认','Default'),L('青柠','Lime'),L('冰蓝','Ice'),L('兰紫','Iris'),L('月光','Moon')];
+       content+=row('<b>'+L('围巾','Scarf')+'</b><span>'+card.xp+' / '+nextXP()+' XP</span>');
+       colors.forEach((col,i)=>{
+         content+=row('<span style="color:'+(col||'white')+'">■ '+titles[i]+'</span>'+
+            (limits[i]>level()?'LV '+limits[i]:tag('wear'+i,i===card.wear?L('已装备','On'):L('装备','Equip'),i===card.wear)));
+       });
+       content+=hint(L('技巧徽章 · 每项 +40 XP','Skill badges · +40 XP each'));
+       for(const [k,n,name] of tasks()){
+         let count=Math.min(n,card.counts[k]||0);
+         content+=row(name+'<span>'+(count>=n?'✓ ':'')+count+' / '+n+'</span>');
+       }
+     }else if(tab===3){
+       content+=hint(L('输入 1–9 位路线编号，或粘贴完整挑战码。','Enter up to 9 digits or paste a full code.'));
+       content+='<div class="crRow">'+['S','E','X','H'].map((r,i)=>tag('set'+r,[L('千米','1K'),L('无尽','Endless'),L('极速','Fast'),L('无伤','Clean')][i],r===route)).join('')+'</div>'+
+       '<div class="seedLine" style="margin-top:8rem"><input maxlength="24" id="careerCode" aria-label="'+L('挑战码','Route code')+'" value="RR3-'+route+'-'+seed+'">'+tag('copy',L('复制','Copy'))+'</div>'+
+       '<button class="btn primary" data-cr="run">'+ico('play')+L('挑战路线','Run route')+'</button><div class="crHint" role="status"></div>';
+     }else{
+       const keys=Object.keys(card.boards).reverse(),k=keys[rank];
+       if(!k)content+=hint(L('完成一次正式跑酷后查看本机成绩。','Finish a ranked run to see local results.'));
+       else{
+         content+=row(tag('prev',ico('left'))+'<b>'+k+'</b>'+tag('next',ico('right')))+
+           hint(L('同路线前十名 · 距离 / 时间 / 得分','Route top 10 · Distance / Time / Score'));
+         card.boards[k].forEach(([d,t,s],i)=>{content+=row('<b>#'+(i+1)+'</b><span>'+d+' m</span>'+(t/1000).toFixed(2)+' s<span>'+s+'</span>')});
+         content+='<button class="btn primary" data-cr="rank">'+ico('retry')+L('再跑这条路线','Run this route')+'</button>';
+       }
+     }
+     body.innerHTML=content;body.scrollTop=0;
+   }
+   function run(c){close();start(c)}
+   root.onclick=ev=>{
+     ev.stopPropagation();
+     const a=ev.target.closest('button')?.dataset.cr;
+     if(a==='close'||ev.target===root){close();return}
+     if(!a)return;
+     if(a.startsWith('play'))return run(routes[+a.slice(4)]);
+     if(a.startsWith('tab'))tab=+a.slice(3);
+     if(a.startsWith('wear')){card.wear=+a.slice(4);save();window.dispatchEvent(new Event('resize'))}
+     if(a.startsWith('set')){
+       route=a.slice(3);
+       const digits=$('#careerCode').value.trim().toUpperCase().replace(/^RR3-[SEXHG]-/,'');
+       if(/^\d{1,9}$/.test(digits))seed=Number(digits);
+     }
+     if(a==='run'||a==='copy'){
+       const input=$('#careerCode'),out=$('[role=status]'),raw=input.value.trim();
+       const c=fromCode(/^\d{1,9}$/.test(raw)?'RR3-'+route+'-'+raw:raw);
+       if(!c){out.textContent=L('挑战码无效','Invalid code');return}
+       if(a==='run')return run(c);
+       input.value=code(c,c);input.focus();input.select();
+       let copied=false;
+       try{copied=document.execCommand('copy')}catch(_){}
+       out.textContent=copied?L('已复制','Copied'):L('已选中，请手动复制','Selected. Copy manually.');
+       return;
+     }
+     if(tab===4){
+       const keys=Object.keys(card.boards).reverse();
+       if(a==='rank'&&keys[rank])return run(fromCode(keys[rank]));
+       if(a==='prev'||a==='next')rank=(rank+keys.length+(a==='prev'?-1:1))%keys.length;
+     }
+     const y=body.scrollTop;
+     render();
+     if(a.startsWith('wear'))body.scrollTop=y;
+     if(!a.startsWith('tab'))$('[data-cr="'+a+'"]')?.focus({preventScroll:true});
+   };
+   game.appendChild(root);render();document.addEventListener('keydown',keyDown,true);
+   $('[data-cr="tab0"]').focus();
+ }
+ function poster(e,c,stats){
+   const world=document.createElement('canvas'),p=document.createElement('canvas'),logo=document.createElement('canvas');
+   p.width=1080;p.height=1350;logo.width=206;logo.height=68;window.drawLogo(logo);
+   const g=p.getContext('2d');g.imageSmoothingEnabled=false;
+   const fill=(x,y,w,h,col)=>{g.fillStyle=col;g.fillRect(x,y,w,h)};
+   const gold='#ffcf42',paper='#fff6de',mint='#66f3d5',ink='#191631';
+   function text(s,x,y,size,col,align='left'){
+     g.textAlign=align;g.font='900 '+size+'px RoofSans, sans-serif';g.fillStyle=col;g.fillText(s,x,y,958);
+   }
+   fill(0,0,1080,1350,ink);
+   // The runner may have fallen off-screen. Repaint the same district as a hero portrait.
+   const s=Records.settings;
+   world.width=540;world.height=320;
+   const weather=s.climate?District.weather(s.theme,s.reducedMotion?0:e.time):s.weather;
+   Scene.home(world.getContext('2d'),540,320,e.time,{portrait:false,low:s.quality==='low',theme:s.theme,style:s.style,weather,pet:0,reduced:s.reducedMotion});
+   const scale=2;
+   g.drawImage(world,0,0,world.width*scale,world.height*scale);
+   g.drawImage(logo,30,32,618,204);
+   fill(0,640,1080,710,ink);fill(0,640,1080,12,gold);
+   for(let i=0;i<5;i++)fill(855+i*42,640,20,12,ink);
+   text(c?.label|| (e.mode==='sprint'?L('千米竞速','1K SPRINT'):L('无尽模式','ENDLESS')),62,739,44,mint);
+   text('LV '+level(),1018,739,40,mint,'right');
+   text(e.status==='won'?e.time.toFixed(2)+' s':Math.floor(e.distance)+' m',53,925,168,paper);
+   const values=[e.score,e.maxCombo,stats?.points||0];
+   [L('得分','SCORE'),L('最高连击','COMBO'),L('动作分','STYLE')].forEach((s,i)=>{
+     text(s,66+i*333,1038,32,'#b5b2d8');text(values[i],62+i*333,1118,56,gold);
+   });
+   fill(60,1180,960,106,'#343054');
+   text(L('挑战码','ROUTE'),88,1249,36,paper);
+   text(code(e,c),991,1250,42,mint,'right');
+   const a=document.createElement('a');a.download='Rooftop-Rush-'+code(e,c)+'.png';
+   a.href=p.toDataURL('image/png');a.click();
+ }
+ function translate(c){
+   if(c.id.startsWith('custom'))return fromCode(code(c,c))?.label||c.label;
+   return courses(c.seed).find(r=>r.id.replace(/\d+$/,'')===c.id.replace(/\d+$/,'')&&r.stage===c.stage)?.label||c.label;
+ }
+ return {open,finish,poster,color,code,translate,resetColor(){if(card.wear){card.wear=0;save()}}};
+})();
+
 ;
 (function(){
 'use strict';
@@ -5007,6 +5340,7 @@ function switchLanguage(){
  if(state!=='menu'&&!fromPause)return;
  if(panel)closePanel(true);
  selectLanguage(locale==='zh'?'en':'zh');refreshLanguage();
+ if(challenge)challenge.label=Career.translate(challenge);
  clearTimeout(noticeTimeout);$('notice').className='';$('notice').textContent='';
  if(fromPause){
    recovery=0;tipKey='';lastHUD=-1;
@@ -5029,10 +5363,10 @@ const raf=window.requestAnimationFrame.bind(window);
 const pool=[],sources={jump:new Set(),slide:new Set(),dash:new Set()};
 let paintBank=0,challenge=null,cinema=0,look=0,summary='',scores,perfectRun=0,highlight=null,recent=[];
 const bi=(zh,en)=>locale==='en'?en:zh;
-const scarf=()=>playback?null:window.Career?.color();
-function special(){return challenge&&(challenge.extreme||challenge.noDamage)}
+const scarf=()=>playback&&!tape.entry?null:Career.color();
+function special(){return challenge&&(challenge.extreme||challenge.noDamage||challenge.stage)}
 function climate(t){
- const v=S.climate&&S.theme>=3?District.weather(S.theme,sc.reduced?0:t):S.weather;
+ const v=S.climate?District.weather(S.theme,sc.reduced?0:t):S.weather;
  if(sc.weather!==v){sc.weather=v;Sound.weather(v);}
 }
 function volume(k,label){
@@ -5048,7 +5382,7 @@ const moves={
  frontFlip:['高空前空翻','Front flip','跳到顶点前后再次起跳。','Jump again near the apex.'],
  backFlip:['后空翻','Back flip','俯冲时二段跳，向上回收。','Double jump out of a dive.'],
  lowPass:['低姿穿越','Low pass','在招牌前滑铲穿过。','Slide beneath a sign.'],
- balance:['钢索平衡','Rail balance','上轨后按住跳跃至中段。','Hold jump past the middle of a rail.'],
+ balance:['钢索平衡','Wire balance','在青色钢索或滑轨上按住跳跃至中段。','Hold jump past the middle of a wire or rail.'],
  wallChain:['连续蹬墙','Wall chain','蹬墙跑时持续按住冲刺。','Keep dash held through the wall run.'],
  springBoost:['借力弹跳','Spring boost','踏板时按住跳跃，或弹起后再跳。','Hold jump on a spring or jump after launch.'],
  edgeSave:['极限救援','Last catch','落到楼沿下方时按住跳跃，伸手救回。','Hold jump when falling just below reach.'],
@@ -5060,6 +5394,7 @@ function trickGuide(){
 }
 function reward(id){
  const m=moves[id];if(!m)return;
+ nominate(10+e.combo+(['wallKick','edgeSave','precision'].includes(id)?25:0));
  scores.counts[id]=(scores.counts[id]||0)+1;
  const diff=e.trickScore-scores.points;
  scores.points=e.trickScore;scores.peak=max(scores.peak,e.combo);
@@ -5071,6 +5406,26 @@ function reward(id){
    if(id==='longJump'||id==='wallKick'||id==='kong')dashFX=.23;
    fanout(e.player.x,e.player.y,7,jet,14,96,true);
  }
+}
+
+// Keep only the winning clip and the last few seconds of input. Snapshot
+// references stay immutable. Frame numbers are absolute, just like the tapes.
+function captureKey(time,action,down){
+ R.input(time,action,down);
+ if(drill||mode==='practice'||e.version!==3||e.status!=='playing')return;
+ const change={frame:round(e.time*120),action,down};
+ recent.push(change);
+ if(recent.length>720)recent.splice(0,120);
+ if(highlight&&e.time<highlight.duration&&highlight.inputs.length<1500)highlight.inputs.push(change);
+ if(down&&!highlight)nominate(0);
+}
+function nominate(rank){
+ if(drill||playback||mode==='practice'||!checkpoints.length||e.version!==3)return;
+ if(highlight&&highlight.rank>=rank)return;
+ const entry=checkpoints[max(0,checkpoints.length-5)];
+ const first=round(entry.run.time*120);
+ highlight={entry,rank,record:{version:e.version,style:S.style},duration:e.time+1.75,
+   inputs:recent.filter(k=>k.frame>=first)};
 }
 
 function isTouch(){return 'ontouchstart' in window||navigator.maxTouchPoints>0||matchMedia('(pointer:coarse)').matches}
@@ -5157,7 +5512,7 @@ function toggleFull(){
  }catch(err){notify(tr('请使用浏览器的全屏功能'))}
 }
 function changePlace(k){
- R.set({theme:(S.theme+places.length+k)%places.length,climate:true});apply();themeTool();drawMenu();
+ R.set({theme:(S.theme+places.length+k)%places.length});apply();themeTool();drawMenu();
 }
 function menu(){
  if(e&&state!=='end'&&!playback)R.abort();
@@ -5166,7 +5521,7 @@ function menu(){
  tape=null;e=null;playback=false;drill=null;checkpoints.length=0;setState('menu');apply();
  ui.innerHTML=tr('<div class="menuShade"></div><h1 id="brand" aria-label="楼顶跑酷 Rooftop Rush"><canvas class="pixel" id="logo" width="206" height="68"></canvas></h1>')+
  '<div class="launch">'+btn('start',tr('开始游戏<kbd>SPACE</kbd>'),'play','btn primary')+
- '<div class="cycle">'+btn('prevMode','','left','arrow',tr('上一个模式'))+btn('mode','','','cycleMain')+btn('nextMode','','right','arrow',tr('下一个模式'))+'</div><div id="menuBest" hidden></div></div>'+
+ '<div class="cycle">'+btn('prevMode','','left','arrow',tr('上一个模式'))+btn('mode','','','cycleMain')+btn('nextMode','','right','arrow',tr('下一个模式'))+'</div>'+btn('career',bi('城市联赛','City league')+'<b>V2.0</b>','trophy','btn league')+'<div id="menuBest" hidden></div></div>'+
  '<div class="menuBase"><div class="dockGroup">'+btn('help',tr('操作指南'),'pad','dock')+btn('records',tr('个人战绩'),'trophy','dock')+btn('custom',tr('角色装扮'),'shirt','dock')+'</div>'+
  '<div class="themePicker">'+btn('prevTheme','','left','arrow',tr('上一个场景'))+btn('theme','','','themeName')+btn('nextTheme','','right','arrow',tr('下一个场景'))+'</div></div>'+
  '<div class="topTools">'+langButton(false)+box('sound','sound',tr('音效'))+box('settings','gear',tr('设置'))+((document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen)?box('full','full',tr('全屏')):'')+'</div>';
@@ -5197,13 +5552,13 @@ function requestAction(a,down,source="button"){
  if(down){if(set.has(source))return;set.add(source);if(set.size>1)return;}
  else if(!set.delete(source)||set.size)return;
  if(down&&held[a]||!down&&!held[a])return;
- held[a]=down;R.input(e.time,a,down);
+ held[a]=down;captureKey(e.time,a,down);
  if(down)e.press(a);else e.release(a);
  if($('do-'+a))$('do-'+a).classList.toggle('press',down);
 }
 function release(){
  if(e&&!playback){
-   for(let name in held)if(held[name])R.input(e.time,name,false);
+   for(let name in held)if(held[name])captureKey(e.time,name,false);
    for(let a in keys)e.release(a);
  }
  for(let name in keys){const control=$('do-'+name);if(control)control.classList.remove('press');}
@@ -5229,11 +5584,17 @@ function start(k,id,record,section,version=3,task=null){
  tape=record||null;playback=!!tape;playRate=1;playN=0;
  finishAt=finishDelay=0;
  e=new RunEngine({seed:runSeed,mode:drill?drill.mode:mode,version:tape?tape.record.version:version,extreme:task?.extreme,noDamage:task?.noDamage});result=null;
+ if(task?.target&&!drill)e.target=task.target;
+ if(tape?.entry){
+   Object.assign(e,cloneRun(tape.entry.run));advanced=tape.entry.advanced;
+   scores.points=e.trickScore;playRate=.65;
+ }
  if(!playback&&!drill&&!special())R.start(e);
  champion=playback||drill?null:R.best(mode);beaten=false;ghostDelta=null;
  if(special())champion=null;
  FX.length=blurTrail.length=0;
  landing=-3;lastStep=lastCombo=lastTrail=shake=flash=flinch=recovery=marker=stepN=groundFX=dashFX=pulse=0;tipKey='';advanced='';lastHUD=-10;
+ if(tape?.entry){advanced=tape.entry.advanced;landing=tape.entry.landing;}
  if(drill){
    Object.assign(e,cloneRun(drill.entry.run));e.releaseAll();drill.done=false;
    advanced=drill.entry.advanced;landing=drill.entry.landing;
@@ -5242,6 +5603,7 @@ function start(k,id,record,section,version=3,task=null){
  checkpoints.length=0;remember();
  setState('play');apply();
  ui.innerHTML=hudHTML();bindHud();pose();resize();
+ if(tape?.entry&&$('tempo'))$('tempo').textContent='0.65×';
  Sound.sfx('start');Sound.energy(0);
 }
 function retry(){start(mode,runSeed,playback?tape:null,drill,e.version,challenge);}
@@ -5260,7 +5622,8 @@ function resume(){
 }
 function end(){
  release();endedAt=performance.now();setState('end');
- if(R.traceError&&!playback)notify(bi('存储空间不足，回放仅本次可用','Storage full. Replay available this session only.'),4200);
+ if(!R.persistent&&!playback&&!drill)notify(bi('无法写入本地存档，请检查存储空间','Could not save. Check browser storage.'),4200);
+ else if(R.traceError&&!playback&&!special())notify(bi('空间不足，部分回放仅本次可用','Storage full. Some replays are session-only.'),4200);
  curtain(true);
  if(result&&result.unlocked.length)Sound.sfx('achievement');
 }
@@ -5269,8 +5632,8 @@ function fanout(x,y,num,color,width,strength,trail){
  if(sc.low)num=min(4,ceilHalf(num));
  for(let i=0;i<num&&FX.length<84;i++){
    const life=.16+random()*.31;
-   const q=pool.pop()||{};Object.assign(q,{x:x+(random()-.5)*width,y:y+random()*3,dx:(random()-.62)*strength-(trail?strength*.45:0),
-    dy:-random()*strength*.68-(trail?8:17),size:1+floor(random()*2),col:color[i%color.length],age:0,dur:life,line:trail&&random()>.5});FX.push(q);
+   const q=pool.pop()||{};q.x=x+(random()-.5)*width;q.y=y+random()*3;q.dx=(random()-.62)*strength-(trail?strength*.45:0);
+   q.dy=-random()*strength*.68-(trail?8:17);q.size=1+floor(random()*2);q.col=color[i%color.length];q.age=0;q.dur=life;q.line=trail&&random()>.5;FX.push(q);
  }
 }
 function ceilHalf(n){return (n+1)>>1;}
@@ -5284,6 +5647,7 @@ function event(ev){
  if(a==='trick'){reward(v);return;}
  if(a==='roll'&&v==='perfect'){Sound.trick('precision',++perfectRun);}
  if(a==='dead'||a==='save'||a==='revive')perfectRun=0;
+ if(a==='clear'&&v==='barrier'&&!sc.reduced&&e.version===3&&p.vy>0&&!p.grounded&&p._last.y-p.y<41)cinema=.19;
  if(drill&&drill.trick)noteTrick(a,v,p);
  Sound.sfx(a,v);
  switch(a){
@@ -5340,17 +5704,20 @@ function simulate(){
    e.status=drill.trick&&!drill.done?'miss':'won';e.hint=null;
    if(e.status==='won')e.events.push({type:'won',value:0,x:e.player.x,y:e.player.y});
  }
+ if(!drill&&challenge?.target&&e.distance>=challenge.target&&e.status==='playing'){
+   e.distance=challenge.target;e.status='won';e.events.push({type:'won',value:e.time});
+ }
  for(let i=0;i<e.events.length;i++)event(e.events[i]);
  pose();
- if(!playback&&!drill)R.tick(e,anim,animT);
+ if(!playback&&!drill&&!special())R.tick(e,anim,animT);
  e.events.length=0;
  const p=e.player;
  if(!playback&&e.status==='playing'&&round(e.time*120)%(mode==='practice'?30:60)===0)remember();
  if(p.ride&&e.time-groundFX>.048){
    groundFX=e.time;fanout(p.x,p.y-(p.state==='zip'?40:0),3,p.state==='wallrun'?jet:flecks,8,100,true);
  }
- if((p.state==='dash'||p.vx>225&&p.trick)&&e.time-lastTrail>.031&&!sc.reduced&&!sc.low){
-   blurTrail.push({x:p.x,y:p.y,age:0,phase:animT});lastTrail=e.time;
+ if((p.state==='dash'||p.vx>245)&&e.time-lastTrail>.031&&!sc.reduced&&!sc.low){
+   blurTrail.push({x:p.x,y:p.y,age:0,phase:animT,pose:anim,trick:p.trick,t:p.trickT});lastTrail=e.time;
  }
  if(floor(p.x/38)>lastStep){
    lastStep=floor(p.x/38);
@@ -5371,7 +5738,11 @@ function simulate(){
    fanout(p.x,p.y-23,14,flecks,52,120,false);
  }
  if(e.status!=='playing'||playback&&e.time+.00001>=tape.duration){
-   if(!playback&&!drill)result=R.finish(e);
+   if(!playback&&!drill&&!special())result=R.finish(e);
+   if(!playback&&!drill&&mode!=='practice'){
+     if(highlight)highlight.duration=min(highlight.duration,e.time);
+     summary=Career.finish(e,challenge,scores);
+   }
    finishAt=1;finishDelay=sc.reduced?.09:e.status==='won'?.68:.43;
  }
 }
@@ -5425,7 +5796,7 @@ function paint(dt){
    const a=blurTrail[i];a.age+=dt;
    if(a.age>=.18){blurTrail.splice(i,1);continue;}
    ctx.globalAlpha=.45*(1-a.age/.18);
-   Runner.draw(ctx,a.x-X,a.y-Y,38,'dash',e.time,a.phase,S.style);
+   Runner.draw(ctx,a.x-X,a.y-Y,38,a.pose,e.time,a.phase,S.style,undefined,a.trick,a.t,scarf());
  }
  ctx.globalAlpha=1;
  if(p.shield||p.magnet>0&&!sc.low){
@@ -5451,7 +5822,7 @@ function hudHTML(){
   '<div class="scoring"><div id="score">000000</div><div id="comboWrap" hidden><div id="combo"></div><div class="meter"><i id="chain"></i></div></div></div>'+
   '<div class="topTools">'+box('sound','sound',tr('音效'))+box('pause','pause',tr('暂停游戏'))+'</div>'+
   '<div class="effects"><span id="shield" hidden>'+ico('shield')+tr('护盾</span><span id="magnet" hidden>')+ico('magnet')+'<b id="magnetTime"></b></span></div>'+
-  '<div class="road"><div class="roadText"><span>'+ico(modeIcons[modes.indexOf(mode)])+(drill?drill.trick?lessons[drill.trick][0]+(locale==='en'?' drill':tr('练习')):tr('难点练习'):names[modes.indexOf(mode)])+'</span><span id="roadNum"></span></div><div class="roadLine"><i id="bar"></i><b id="bestTick" hidden></b></div><div id="pace" hidden></div></div>'+
+  '<div class="road"><div class="roadText"><span>'+ico(modeIcons[modes.indexOf(mode)])+(drill?drill.trick?lessons[drill.trick][0]+(locale==='en'?' drill':tr('练习')):tr('难点练习'):challenge?.label||names[modes.indexOf(mode)])+'</span><span id="roadNum"></span></div><div class="roadLine"><i id="bar"></i><b id="bestTick" hidden></b></div><div id="pace" hidden></div></div>'+
   '<div id="tip" hidden></div><div id="feedback" hidden></div><div id="fps" class="mono" hidden></div>'+
   (playback?'<div class="replayControls">'+btn('exitReplay',tr('结束回放'),'close','btn')+btn('tempo','1×','play','btn')+'</div>':
   '<div class="actions">'+ctrl+'</div>'+(mode==='practice'?'<div class="training">'+btn('rewind',tr('回退 3 秒'),'retry','speedBtn')+btn('tempo',(drill?drill.rate:slow)+'×','watch','speedBtn')+'</div>':''));
@@ -5483,7 +5854,7 @@ function updateHUD(){
  if(!e.target&&!playback)prog-=floor(prog);
  if(drill)prog=(e.distance-drill.entry.run.distance)/(drill.goal-drill.entry.run.distance);
  u.bar.style.transform='scaleX('+min(1,max(0,prog))+')';
- setText(u.roadNum,drill?(e.status==='won'?tr('通过'):drill.trick?(drill.done?tr('已完成'):tr('动作训练')):e.distance>=drill.goal?tr('安全落地'):tr('目标 ')+distance(drill.goal)):playback?tr('回放  ')+clock(e.time)+' / '+clock(ld):e.target?(e.status==='won'?tr('终点'):locale==='en'?Math.ceil(max(0,1000-e.distance))+' m left':tr('还剩 ')+Math.ceil(max(0,1000-e.distance))+' m'):mode==='practice'?tr('救援 ')+e.revives+tr(' 次'):(floor(e.distance/100)+1)*100+' m');
+ setText(u.roadNum,drill?(e.status==='won'?tr('通过'):drill.trick?(drill.done?tr('已完成'):tr('动作训练')):e.distance>=drill.goal?tr('安全落地'):tr('目标 ')+distance(drill.goal)):playback?tr('回放  ')+clock(e.time)+' / '+clock(ld):e.target?(e.status==='won'?tr('终点'):locale==='en'?Math.ceil(max(0,e.target-e.distance))+' m left':tr('还剩 ')+Math.ceil(max(0,e.target-e.distance))+' m'):mode==='practice'?tr('救援 ')+e.revives+tr(' 次'):(floor(e.distance/100)+1)*100+' m');
  const goal=mode==='endless'&&champion&&!beaten&&floor(champion.distance/100)===floor(e.distance/100);
  if(goal&&u.bestTick.hidden)u.bestTick.style.left=champion.distance%100+'%';
  visible(u.bestTick,goal);
@@ -5540,7 +5911,7 @@ function overlayHtml(isEnd){
  text=playback?(isEnd?tr('回放结束'):tr('回放暂停')):!isEnd?tr('游戏暂停'):won?tr('冲线成功'):isBest?tr('刷新纪录'):tr('本次成绩'),
  advice=won?tr('千米用时 ')+clock(e.time,true):e.reason==='gate'?tr('看到向下箭头，靠近招牌时滑铲。'):e.reason==='barrier'?tr('路障前起跳，或用冲刺直接突破。'):tr('靠近楼沿起跳，空中再跳一次能飞得更远。'),
  headline=(!playback&&isEnd&&won?runClock():showDistance()+'<small> m</small>'),
- topLine=(drill?tr('难点练习'):names[i])+'<b class="routeId">#'+e.seed+'</b>';
+ topLine=(drill?tr('难点练习'):challenge?.label||names[i])+'<b class="routeId">#'+e.seed+'</b>';
  const canDrill=!playback&&!drill&&isEnd&&e.status==='dead'&&mode!=='practice';
  let buttons;
  if(drill&&drill.trick)topLine=lessons[drill.trick][0]+(locale==='en'?' drill':tr('练习'));
@@ -5562,10 +5933,15 @@ function overlayHtml(isEnd){
      (!isEnd?'<div class="extraControls">'+btn('help',tr('操作指南'),'pad','linkbtn')+btn('settings',tr('设置'),'gear','linkbtn')+'</div>':
      canDrill?'<div class="extraControls">'+btn('drill',tr('重练失误路段'),'practice','linkbtn')+'</div>':'');
  }
+ if(challenge?.stage&&won&&!drill)advice=distance(challenge.target)+'  ·  '+challenge.label;
+ if(!playback&&isEnd&&!drill&&mode!=='practice'&&e.version===3){
+   buttons+='<div class="otherControls shareRow">'+(highlight?btn('highlight',bi('高光回放','Highlight'),'play'):'')+btn('poster',bi('成绩海报','Poster'),'flag')+'</div>';
+ }
  return '<div id="curtain" class="veil"><section class="card resultBox" role="dialog" aria-modal="true" aria-label="'+text+'">'+
   '<div class="subhead">'+ico(modeIcons[i])+topLine+'</div><h2>'+text+'</h2>'+
   '<div class="bigNum value">'+headline+'</div>'+
   '<div class="statline"><span>'+ico('coin')+e.coins+'</span><span>'+ico('star')+num(showScore())+'</span><span>'+ico('bolt')+e.maxCombo+tr(' 连击</span></div>')+
+  (summary?'<div class="careerResult">'+summary+'  /  '+bi('技巧 ','Style ')+scores.points+'</div>':'')+
   (isEnd&&!playback?'<p class="advice">'+advice+'</p>':'')+
   (up.length?'<div class="unlock">'+ico('trophy')+tr('解锁 ')+up.map(a=>a.name).slice(0,2).join(' · ')+(up.length>2?tr(' 等 ')+up.length+tr(' 项'):'')+'</div>':'')+
   '<div class="resultActions">'+buttons+'</div></section></div>';
@@ -5624,6 +6000,7 @@ function rewind(){
  lastStep=floor(e.player.x/38);marker=floor(e.distance/100);lastCombo=e.combo;
  landing=snap.landing;advanced=snap.advanced;tipKey='';hud.tip.hidden=true;
  finishAt=finishDelay=cinema=paintBank=0;look=0;
+ scores.points=e.trickScore||0;perfectRun=0;
  tickBank=last=pulse=shake=dashFX=groundFX=lastTrail=0;flash=.12;
  FX.length=blurTrail.length=0;lastHUD=drawAt=-1;
  Sound.sfx('rewind');feedback(tr('已回退 ')+Number(delta.toFixed(1))+tr(' 秒'),'retry',1.05);
@@ -5743,7 +6120,7 @@ function settingsPanel(){
  }
  return '<div class="pref langPref"><span>'+(locale==='en'?'Language':'语言')+'</span>'+langButton(true)+'</div>'+
  tr('<div class="pref"><span>画质</span><div class="quality">')+['auto','low','high'].map((k,i)=>action('q-'+k,[tr('自动'),tr('流畅'),tr('精细')][i],'','tag'+(S.quality===k?' marked':''))).join('')+'</div></div>'+
- volume('musicVolume',bi('音乐音量','Music level'))+volume('sfxVolume',bi('音效音量','Effects level'))+switcher('sound' ,tr('动作音效'))+switcher('music',tr('背景音乐'))+switcher('reducedMotion',tr('减少震动和粒子'))+switcher('hints',tr('动作时机提示'))+switcher('ghost',tr('同路线最佳影子'))+switcher('fps',tr('显示帧率'))+
+ volume('musicVolume',bi('音乐音量','Music level'))+volume('sfxVolume',bi('音效音量','Effects level'))+switcher('sound' ,tr('动作音效'))+switcher('music',tr('背景音乐'))+switcher('reducedMotion',bi('关闭强特效与震动','Reduce motion & effects'))+switcher('hints',tr('动作时机提示'))+switcher('ghost',tr('同路线最佳影子'))+switcher('fps',tr('显示帧率'))+
  (location.protocol.slice(0,4)==='http'?'<div class="fileTip">'+action('offline',tr('下载离线版 HTML'),'slide','tag marked')+'</div>':'')+
  '<p class="keynote">'+(R.persistent?tr('进度和设置保存在当前浏览器。'):tr('浏览器未开放本地存储，记录仅在本次打开时有效。'))+'</p>';
 }
@@ -5826,7 +6203,7 @@ function panelAction(button,a){
  case 'q':R.set({quality:k});apply();break;
  case 'bind':binding=binding===k?'':k;break;
  case 'keyDefault':R.set({bindings:defaults});binding='';break;
- case 'dye':R.set({style:+k});apply();drawMenu();break;
+ case 'dye':Career.resetColor();R.set({style:+k});apply();drawMenu();break;
  case 'place':changePlace(+k-S.theme);break;
  case 'sky':R.set({weather:+k,climate:false});apply();drawMenu();break;
  case 'climate':R.set({climate:true});apply();drawMenu();break;
@@ -5954,6 +6331,9 @@ function click(ev){
  if(!['sound','start','retry','race','pause','resume','close','home'].includes(id))Sound.sfx('click');
  switch(id){
   case 'language':case 'settingsLanguage':switchLanguage();break;
+  case 'career':Career.open(c=>start(c.mode,c.seed,null,null,3,c),seed);break;
+  case 'poster':Career.poster(e,challenge,scores);break;
+  case 'highlight':if(highlight)start(mode,runSeed,highlight,null,3,challenge);break;
   case 'start':start();break;
   case 'prevMode':case 'nextMode':setMode(modes[(modes.indexOf(mode)+(id==='nextMode'?1:2))%3]);break;
   case 'prevTheme':case 'nextTheme':case 'theme':changePlace(id==='prevTheme'?-1:1);break;
@@ -6035,6 +6415,7 @@ function loop(t){
  if(document.hidden){last=0;return;}
  let elapsed=last?max(0,t-last):0,dt=min(.095,elapsed*.001);last=t;
  if(state==='menu'){
+   if($('careerHub'))return;
    if(!sc.reduced)time+=dt;
    if(sc.pet>0){sc.pet=max(0,sc.pet-dt);if(!sc.pet)drawAt=-1;}
    if((drawAt<0||t-drawAt>=(sc.low?48:32))&&(!modal||modal==='custom')&&(!sc.reduced||sc.pet>0||drawAt<0)){

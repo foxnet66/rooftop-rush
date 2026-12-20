@@ -1,0 +1,126 @@
+{
+  "sha256": "9a1b82eb79100c0f6fd733421081c6907369ad46aa7d52ca3eddd9c053ac3304",
+  "os": "Linux",
+  "arch": "x86_64",
+  "playwright": "1.62.0",
+  "checks": [
+    "zh menu",
+    "English persists",
+    "URL override",
+    "pause",
+    "resume",
+    "restart and mouse jump input",
+    "saved endless and replay",
+    "replay ends",
+    "same route ghost",
+    "custom sprint",
+    "portrait touch practice rewind",
+    "quota warning",
+    "multi-source slide",
+    "rewind cancels pending end",
+    "practice advancing auto/0/0",
+    "practice advancing high/2/0",
+    "practice advancing low/2/0",
+    "practice advancing auto/2/4",
+    "practice advancing auto/0/3",
+    "no uncaught errors or HTTP requests"
+  ],
+  "observations": {
+    "slideHeldAfterAliasRelease": true,
+    "drillRewind": {
+      "before": "14",
+      "after": "0",
+      "ended": false
+    },
+    "quotaBeforeReload": [
+      true,
+      true,
+      true
+    ],
+    "quotaAfterReload": [
+      true,
+      true,
+      false
+    ]
+  },
+  "samples": [
+    {
+      "theme": 0,
+      "quality": "auto",
+      "weather": 0,
+      "n": 600,
+      "rafHz": 59.7,
+      "ms": [
+        16.7,
+        16.8,
+        16.8,
+        49.9
+      ],
+      "over25": 2,
+      "over50": 0
+    },
+    {
+      "theme": 0,
+      "quality": "high",
+      "weather": 2,
+      "n": 600,
+      "rafHz": 59.9,
+      "ms": [
+        16.7,
+        16.7,
+        16.8,
+        33.3
+      ],
+      "over25": 1,
+      "over50": 0
+    },
+    {
+      "theme": 0,
+      "quality": "low",
+      "weather": 2,
+      "n": 600,
+      "rafHz": 60.0,
+      "ms": [
+        16.7,
+        16.8,
+        16.8,
+        16.8
+      ],
+      "over25": 0,
+      "over50": 0
+    },
+    {
+      "theme": 4,
+      "quality": "auto",
+      "weather": 2,
+      "n": 600,
+      "rafHz": 59.9,
+      "ms": [
+        16.7,
+        16.8,
+        16.8,
+        33.3
+      ],
+      "over25": 1,
+      "over50": 0
+    },
+    {
+      "theme": 3,
+      "quality": "auto",
+      "weather": 0,
+      "n": 600,
+      "rafHz": 59.9,
+      "ms": [
+        16.7,
+        16.8,
+        16.8,
+        33.2
+      ],
+      "over25": 1,
+      "over50": 0
+    }
+  ],
+  "errors": [],
+  "network": [],
+  "chromium": "141.0.7390.0"
+}

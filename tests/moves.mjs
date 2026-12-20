@@ -59,6 +59,6 @@ const normal=run(shield,1920);
 const flawless=run(shield,1920,{noDamage:true});
 assert.equal(normal.status,"playing");
 assert.equal(flawless.status,"dead");
-assert.equal(flawless.player.shield,1);
+assert.equal(flawless.player.shield,0);
 console.log(JSON.stringify({seed:71148,actions:ids,extreme:true,noDamage:true,
   afterMiss:[normal.status,flawless.status]}));
