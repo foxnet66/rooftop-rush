@@ -1,0 +1,88 @@
+{
+  "sha256": "62aae8fd7f8074f1eff3132ce0a2a8d97f845e5674a9432d35178fa2321dec8f",
+  "os": "Linux",
+  "arch": "x86_64",
+  "playwright": "1.62.0",
+  "checks": [
+    "zh menu",
+    "English persists",
+    "URL override",
+    "pause",
+    "resume",
+    "restart and mouse jump input",
+    "saved endless and replay",
+    "replay ends",
+    "same route ghost",
+    "custom sprint",
+    "portrait touch practice rewind",
+    "practice advancing auto/0",
+    "practice advancing high/2",
+    "practice advancing low/2",
+    "no uncaught errors or HTTP requests"
+  ],
+  "observations": {
+    "slideHeldAfterAliasRelease": false,
+    "drillRewind": {
+      "before": "14",
+      "after": "0",
+      "ended": true
+    },
+    "quotaBeforeReload": [
+      true,
+      true,
+      true
+    ],
+    "quotaAfterReload": [
+      true,
+      true,
+      false
+    ]
+  },
+  "samples": [
+    {
+      "quality": "auto",
+      "weather": 0,
+      "n": 600,
+      "rafHz": 59.9,
+      "ms": [
+        16.7,
+        16.8,
+        16.8,
+        33.4
+      ],
+      "over25": 1,
+      "over50": 0
+    },
+    {
+      "quality": "high",
+      "weather": 2,
+      "n": 600,
+      "rafHz": 59.7,
+      "ms": [
+        16.7,
+        16.7,
+        16.8,
+        50
+      ],
+      "over25": 2,
+      "over50": 0
+    },
+    {
+      "quality": "low",
+      "weather": 2,
+      "n": 600,
+      "rafHz": 60.0,
+      "ms": [
+        16.7,
+        16.8,
+        16.8,
+        16.8
+      ],
+      "over25": 0,
+      "over50": 0
+    }
+  ],
+  "errors": [],
+  "network": [],
+  "chromium": "141.0.7390.0"
+}
